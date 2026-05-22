@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mfano bora africa | Client Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .landing-container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .hero {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .card i {
+      font-size: 3rem;
+      color: #ff6b2c;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #1f3b4c;
+    }
+
+    .card p {
+      color: #6f8eaa;
+      line-height: 1.5;
+    }
+
+    .protected-badge {
+      background: #fee2e2;
+      color: #c2410c;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: white;
+      opacity: 0.7;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="landing-container">
+  <div class="hero">
+    <h1><i class="fas fa-truck-fast"></i> mfano bora africa limited</h1>
+    <p>Precision Logistics • Supply Chain Excellence</p>
+  </div>
+  
+  <div class="cards-grid">
+    <a href="complaints.html" class="card">
+      <i class="fas fa-flag"></i>
+      <h2>Submit a Complaint</h2>
+      <p>Report delivery issues, damaged cargo, or any service concerns. Your feedback helps us improve.</p>
+      <div class="protected-badge"><i class="fas fa-lock"></i> Public Access</div>
+    </a>
+    
+    <a href="dashboard.html" class="card" id="adminCard">
+      <i class="fas fa-shield-alt"></i>
+      <h2>Admin Dashboard</h2>
+      <p>Manage complaints, track resolutions, and analyze feedback data.</p>
+      <div class="protected-badge" style="background:#ffede3; color:#ff6b2c;">
+        <i class="fas fa-key"></i> Authorized Access Only
+      </div>
+    </a>
+  </div>
+  
+  <footer>
+    <i class="fas fa-headset"></i> 24/7 Support | Transparency & Accountability
+  </footer>
+</div>
+
+<script type="module">
+  // Check if user is already logged in to redirect to dashboard if they try to access admin
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+  
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbVUI4Ehm7qL0GXW5f_BRPG10e3S3ZEbk",
+    authDomain: "mfano-bora.firebaseapp.com",
+    projectId: "mfano-bora",
+    storageBucket: "mfano-bora.firebasestorage.app",
+    messagingSenderId: "553631873808",
+    appId: "1:553631873808:web:efdffa7b3fa30d45024395",
+    measurementId: "G-W6Q5QVGB5P"
+  };
+  
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  
+  const adminCard = document.getElementById('adminCard');
+  
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // User is logged in - admin card works normally
+      adminCard.style.opacity = '1';
+    } else {
+      // User not logged in - show alert when clicking admin
+      adminCard.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('⚠️ Unauthorized Access!\n\nPlease login with your admin credentials.\n\nOnly authorized personnel can access the admin dashboard.');
+        window.location.href = 'dashboard.html';
+      });
+    }
+  });
+</script>
+</body>
+</html>

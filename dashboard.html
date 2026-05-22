@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mfano bora africa | Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+    }
+
+    /* Auth Container */
+    .auth-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 32px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+    }
+
+    .auth-header {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 3px solid #ff6b2c;
+    }
+
+    .auth-header i {
+      font-size: 2.5rem;
+      color: #ff6b2c;
+    }
+
+    .auth-header h2 {
+      margin-top: 0.5rem;
+      color: #1f3b4c;
+    }
+
+    .auth-body {
+      padding: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.9rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .input-group input:focus {
+      border-color: #ff6b2c;
+      outline: none;
+    }
+
+    .btn-google, .btn-email {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .btn-google {
+      background: white;
+      border: 2px solid #e2e8f0;
+      color: #1f3b4c;
+    }
+
+    .btn-google:hover {
+      border-color: #ff6b2c;
+      transform: translateY(-2px);
+    }
+
+    .btn-email {
+      background: #ff6b2c;
+      border: none;
+      color: white;
+    }
+
+    .btn-email:hover {
+      background: #e05a1f;
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      text-align: center;
+      margin: 1rem 0;
+      font-size: 0.8rem;
+      color: #8aaec0;
+      position: relative;
+    }
+
+    .toggle-mode {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .toggle-mode a {
+      color: #ff6b2c;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Admin Dashboard */
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: none;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid #ff6b2c;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff6b2c;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .logout-btn {
+      background: #ff6b2c;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters {
+      background: white;
+      padding: 1rem;
+      border-radius: 24px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-select {
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+    }
+
+    .refresh-btn {
+      background: #ff6b2c;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 40px;
+    }
+
+    .complaints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .complaint-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.2rem;
+      border-left: 4px solid #ff6b2c;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .complaint-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .complaint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .complaint-name {
+      font-weight: 700;
+      color: #1f3b4c;
+    }
+
+    .complaint-type {
+      background: #ffede3;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      color: #ff6b2c;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .complaint-email {
+      font-size: 0.75rem;
+      color: #6f8eaa;
+      margin-bottom: 0.5rem;
+    }
+
+    .complaint-message {
+      background: #f8fafc;
+      padding: 0.8rem;
+      border-radius: 16px;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .complaint-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .complaint-status {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #ffede3;
+      color: #c25d00;
+    }
+
+    .status-resolved {
+      background: #e0f2e9;
+      color: #1e6f5c;
+    }
+
+    .complaint-date {
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .btn-resolve {
+      background: #1e6f5c;
+      border: none;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    .btn-delete {
+      background: #c2410c;
+      border: none;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    .loading, .empty {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 24px;
+      color: #8aaec0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f3b4c;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .dashboard-container { padding: 1rem; }
+      .complaints-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Auth Section -->
+<div id="authSection" class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <i class="fas fa-shield-alt"></i>
+      <h2>Admin Authentication</h2>
+      <p style="color:#6f8eaa; font-size:0.85rem;">Authorized access only</p>
+    </div>
+    <div class="auth-body">
+      <button id="googleAuthBtn" class="btn-google">
+        <i class="fab fa-google"></i> Sign in with Google
+      </button>
+      <div class="divider">or</div>
+      <div class="input-group">
+        <input type="email" id="authEmail" placeholder="Email">
+      </div>
+      <div class="input-group">
+        <input type="password" id="authPassword" placeholder="Password">
+      </div>
+      <button id="emailAuthBtn" class="btn-email">
+        <i class="fas fa-sign-in-alt"></i> Sign in with Email
+      </button>
+      <div class="toggle-mode">
+        <a id="toggleMode">Need an account? Sign up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="dashboardContainer" class="dashboard-container">
+  <div class="dashboard-header">
+    <div>
+      <h1><i class="fas fa-truck-fast"></i> mfano bora africa</h1>
+      <p style="color:#6f8eaa;">Admin Dashboard • Complaint Management System</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-number" id="totalCount">0</div><div class="stat-label">Total</div></div>
+      <div class="stat-card"><div class="stat-number" id="pendingCount">0</div><div class="stat-label">Pending</div></div>
+      <div class="stat-card"><div class="stat-number" id="resolvedCount">0</div><div class="stat-label">Resolved</div></div>
+    </div>
+    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+
+  <div class="filters">
+    <select id="statusFilter" class="filter-select">
+      <option value="all">📋 All Complaints</option>
+      <option value="pending">⏳ Pending</option>
+      <option value="resolved">✅ Resolved</option>
+    </select>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search by name, email, or reference...">
+    </div>
+    <button id="refreshBtn" class="refresh-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+  </div>
+
+  <div id="complaintsContainer" class="complaints-grid">
+    <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading complaints from Firebase...</div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs, query, orderBy, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbVUI4Ehm7qL0GXW5f_BRPG10e3S3ZEbk",
+    authDomain: "mfano-bora.firebaseapp.com",
+    projectId: "mfano-bora",
+    storageBucket: "mfano-bora.firebasestorage.app",
+    messagingSenderId: "553631873808",
+    appId: "1:553631873808:web:efdffa7b3fa30d45024395",
+    measurementId: "G-W6Q5QVGB5P"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let allComplaints = [];
+  let isLoginMode = true;
+
+  function showToast(message, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.backgroundColor = isError ? '#c2410c' : '#1f3b4c';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function formatDate(timestamp) {
+    if (!timestamp) return 'Just now';
+    if (timestamp.toDate) {
+      return timestamp.toDate().toLocaleString();
+    }
+    return new Date(timestamp).toLocaleString();
+  }
+
+  async function loadComplaints() {
+    const container = document.getElementById('complaintsContainer');
+    container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading complaints...</div>';
+    
+    try {
+      const q = query(collection(db, 'complaints'), orderBy('createdAt', 'desc'));
+      const snapshot = await getDocs(q);
+      allComplaints = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      
+      document.getElementById('totalCount').textContent = allComplaints.length;
+      document.getElementById('pendingCount').textContent = allComplaints.filter(c => c.status === 'pending').length;
+      document.getElementById('resolvedCount').textContent = allComplaints.filter(c => c.status === 'resolved').length;
+      
+      applyFilters();
+    } catch (error) {
+      console.error(error);
+      container.innerHTML = '<div class="empty"><i class="fas fa-exclamation-triangle"></i> Error loading data. Check Firestore settings.</div>';
+    }
+  }
+
+  function applyFilters() {
+    const statusFilter = document.getElementById('statusFilter').value;
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    
+    let filtered = allComplaints;
+    if (statusFilter !== 'all') {
+      filtered = filtered.filter(c => c.status === statusFilter);
+    }
+    if (searchTerm) {
+      filtered = filtered.filter(c => 
+        (c.fullName && c.fullName.toLowerCase().includes(searchTerm)) ||
+        (c.email && c.email.toLowerCase().includes(searchTerm)) ||
+        (c.referenceNo && c.referenceNo.toLowerCase().includes(searchTerm))
+      );
+    }
+    renderComplaints(filtered);
+  }
+
+  function renderComplaints(complaints) {
+    const container = document.getElementById('complaintsContainer');
+    if (complaints.length === 0) {
+      container.innerHTML = '<div class="empty"><i class="fas fa-inbox"></i> No complaints found</div>';
+      return;
+    }
+    
+    container.innerHTML = complaints.map(comp => `
+      <div class="complaint-card">
+        <div class="complaint-header">
+          <span class="complaint-name">${escapeHtml(comp.fullName || 'Anonymous')}</span>
+          <span class="complaint-type">${escapeHtml(comp.complaintType || 'General')}</span>
+        </div>
+        <div class="complaint-email">
+          <i class="fas fa-envelope"></i> ${escapeHtml(comp.email || 'no email')}
+          ${comp.referenceNo ? `<span style="margin-left: 10px;"><i class="fas fa-hashtag"></i> ${escapeHtml(comp.referenceNo)}</span>` : ''}
+        </div>
+        <div class="complaint-message">
+          <i class="fas fa-quote-left" style="color:#ff6b2c; opacity:0.5;"></i>
+          ${escapeHtml(comp.message || 'No message')}
+        </div>
+        <div class="complaint-meta">
+          <span class="complaint-status ${comp.status === 'resolved' ? 'status-resolved' : 'status-pending'}">
+            ${comp.status === 'resolved' ? '✓ Resolved' : '⏳ Pending'}
+          </span>
+          <span class="complaint-date"><i class="far fa-clock"></i> ${formatDate(comp.createdAt)}</span>
+        </div>
+        <div class="action-buttons">
+          ${comp.status !== 'resolved' ? 
+            `<button class="btn-resolve" data-id="${comp.id}"><i class="fas fa-check"></i> Resolve</button>` : ''}
+          <button class="btn-delete" data-id="${comp.id}"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    `).join('');
+    
+    document.querySelectorAll('.btn-resolve').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await updateDoc(doc(db, 'complaints', btn.dataset.id), { status: 'resolved' });
+        showToast('Complaint resolved');
+        loadComplaints();
+      });
+    });
+    
+    document.querySelectorAll('.btn-delete').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (confirm('Delete this complaint permanently?')) {
+          await deleteDoc(doc(db, 'complaints', btn.dataset.id));
+          showToast('Complaint deleted');
+          loadComplaints();
+        }
+      });
+    });
+  }
+
+  // Auth handlers
+  document.getElementById('googleAuthBtn').addEventListener('click', async () => {
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+      showToast('Login successful!');
+    } catch (error) {
+      showToast(error.message, true);
+    }
+  });
+
+  document.getElementById('emailAuthBtn').addEventListener('click', async () => {
+    const email = document.getElementById('authEmail').value;
+    const password = document.getElementById('authPassword').value;
+    try {
+      if (isLoginMode) {
+        await signInWithEmailAndPassword(auth, email, password);
+      } else {
+        await createUserWithEmailAndPassword(auth, email, password);
+      }
+      showToast(isLoginMode ? 'Welcome back!' : 'Account created!');
+    } catch (error) {
+      showToast(error.message, true);
+    }
+  });
+
+  document.getElementById('toggleMode').addEventListener('click', () => {
+    isLoginMode = !isLoginMode;
+    const btn = document.getElementById('emailAuthBtn');
+    if (isLoginMode) {
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign in with Email';
+      document.getElementById('toggleMode').innerHTML = 'Need an account? Sign up';
+    } else {
+      btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+      document.getElementById('toggleMode').innerHTML = 'Already have an account? Sign in';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await signOut(auth);
+    showToast('Logged out');
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', () => loadComplaints());
+  document.getElementById('statusFilter').addEventListener('change', () => applyFilters());
+  document.getElementById('searchInput').addEventListener('input', () => applyFilters());
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('dashboardContainer').style.display = 'block';
+      loadComplaints();
+    } else {
+      document.getElementById('authSection').style.display = 'flex';
+      document.getElementById('dashboardContainer').style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>

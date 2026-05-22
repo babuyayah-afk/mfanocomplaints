@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>mfano bora africa | Submit Complaint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e8eef3 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 650px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #003057, #1e6f5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      color: #2c5f7a;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.8rem 2rem;
+      background: linear-gradient(135deg, #fafcff, #ffffff);
+      border-bottom: 3px solid #ff6b2c;
+      text-align: center;
+    }
+
+    .card-header i {
+      font-size: 2rem;
+      color: #ff6b2c;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    .card-body {
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #1f3b4c;
+    }
+
+    label i {
+      color: #ff6b2c;
+      width: 24px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #ff6b2c;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(255, 107, 44, 0.1);
+    }
+
+    .btn-submit {
+      background: #ff6b2c;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50px;
+      width: 100%;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #e05a1f;
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f3b4c;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .back-link a {
+      color: #ff6b2c;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 550px) {
+      body { padding: 1rem; }
+      .card-body { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-truck-fast"></i> mfano bora africa
+    </div>
+    <p class="tagline">We value your feedback • Submit your complaint below</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-flag"></i>
+      <h2>Submit a Complaint</h2>
+    </div>
+    <div class="card-body">
+      <form id="complaintForm">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Full Name *</label>
+          <input type="text" id="fullName" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email Address *</label>
+          <input type="email" id="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tag"></i> Complaint Type *</label>
+          <select id="complaintType">
+            <option value="Delivery Delay">🚚 Delivery Delay</option>
+            <option value="Damaged Cargo">📦 Damaged Cargo</option>
+            <option value="Customer Service">🤝 Customer Service</option>
+            <option value="Billing Issue">💰 Billing Issue</option>
+            <option value="Other">📝 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-pen-alt"></i> Detailed Description *</label>
+          <textarea id="message" rows="5" required placeholder="Please provide detailed information about your issue..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-paper-plane"></i> Submit Complaint
+        </button>
+      </form>
+      <p style="font-size: 0.7rem; margin-top: 1rem; text-align: center; color: #6f8eaa;">
+        <i class="fas fa-lock"></i> Your complaint is confidential. We respond within 24 hours.
+      </p>
+    </div>
+  </div>
+  
+  <div class="back-link">
+    <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbVUI4Ehm7qL0GXW5f_BRPG10e3S3ZEbk",
+    authDomain: "mfano-bora.firebaseapp.com",
+    projectId: "mfano-bora",
+    storageBucket: "mfano-bora.firebasestorage.app",
+    messagingSenderId: "553631873808",
+    appId: "1:553631873808:web:efdffa7b3fa30d45024395",
+    measurementId: "G-W6Q5QVGB5P"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  function showToast(message, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.backgroundColor = isError ? '#c2410c' : '#1f3b4c';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  const form = document.getElementById('complaintForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const complaintType = document.getElementById('complaintType').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!fullName || !email || !message) {
+      showToast('Please fill all required fields', true);
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+    submitBtn.disabled = true;
+
+    try {
+      const docRef = await addDoc(collection(db, 'complaints'), {
+        fullName: fullName,
+        email: email,
+        complaintType: complaintType,
+        message: message,
+        status: 'pending',
+        createdAt: serverTimestamp(),
+        timestamp: new Date().toISOString(),
+        referenceNo: `REF-${Date.now()}-${Math.floor(Math.random() * 1000)}`
+      });
+      
+      showToast('✅ Complaint submitted successfully! Reference: ' + docRef.id.slice(0, 8));
+      form.reset();
+    } catch (error) {
+      console.error('Error:', error);
+      showToast('❌ Error submitting complaint. Please try again.', true);
+    } finally {
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
